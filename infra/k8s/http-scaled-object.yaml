@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: versatile-buck-c322389d9b-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-06ef08-coll-9606de62f2ba45a99bb470158668d5a5/ # e.g. /infallible-naveen-... versatile-buck-c322389d9b/
+  scaleTargetRef:
+    name: versatile-buck-c322389d9b-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: versatile-buck-c322389d9b-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
